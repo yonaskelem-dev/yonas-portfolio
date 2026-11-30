@@ -20,7 +20,7 @@ export const projects: Project[] = [
     title: "Smart Expense Tracker",
     description: "A full-stack web app that lets users record income/expenses, view dashboards, split bills, and manage their personal account. It uses FastAPI + PostgreSQL for the backend and React + TailwindCSS for the frontend.",
     repoUrl: "https://github.com/yonaskelem-dev",
-    liveUrl: "#",
+    liveUrl: "https://smart-expense-tracker-gray-eight.vercel.app/",
     image: "/projects/smart-expense-tracker.png",
   },
 ];
