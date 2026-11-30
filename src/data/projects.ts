@@ -1,0 +1,26 @@
+import type { Project } from "@/types/project";
+
+export const projects: Project[] = [
+  {
+    title: "Driving school system",
+    description: "A web platform that streamlines student registration, instructor assignments, lesson scheduling and exam bookings for a driving school. Built with Express.js, JavaScript, React, TypeScript and PostgreSQL.",
+    repoUrl: "https://github.com/yonaskelem-dev",
+    liveUrl: "#",
+    image: "/projects/driving-school.png",
+  },
+  {
+    title: "Electronic health record system",
+    description: "A secure electronic health record system for managing patient visits, diagnoses and prescriptions, with role-based access for clinical staff. Built with Python, FastAPI, React, TypeScript and PostgreSQL.",
+    repoUrl: "https://github.com/yonaskelem-dev",
+    liveUrl: "#",
+    mockupHeading: "Patient records",
+    mockupMenu: ["Visits", "Diagnoses", "Prescriptions"],
+  },
+  {
+    title: "Smart Expense Tracker",
+    description: "A full-stack web app that lets users record income/expenses, view dashboards, split bills, and manage their personal account. It uses FastAPI + PostgreSQL for the backend and React + TailwindCSS for the frontend.",
+    repoUrl: "https://github.com/yonaskelem-dev",
+    liveUrl: "#",
+    image: "/projects/smart-expense-tracker.png",
+  },
+];
