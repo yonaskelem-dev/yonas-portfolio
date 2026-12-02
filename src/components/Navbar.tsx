@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { useTheme } from "@/hooks/useTheme";
 import { navLinks } from "@/data/navLinks";
+import { profile } from "@/data/profile";
 
 const Navbar: React.FC<{ projectsOnly?: boolean }> = ({ projectsOnly = false }) => {
   const { theme, toggleTheme } = useTheme();
@@ -33,7 +34,7 @@ const Navbar: React.FC<{ projectsOnly?: boolean }> = ({ projectsOnly = false }) 
     <nav>
       <div className="wrap">
         <a className="logo" href={projectsOnly ? "./" : "#top"}>
-          Yonas <span aria-hidden="true">✌️</span>
+          {profile.shortName} <span aria-hidden="true">✌️</span>
         </a>
         <div className="right">
           {navLinks.map((link) => (
@@ -64,7 +65,7 @@ const Navbar: React.FC<{ projectsOnly?: boolean }> = ({ projectsOnly = false }) 
             ref={musicRef}
             preload="none"
             loop
-            src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/be/3b/1dbe3b21-058a-7992-ac38-f95c39c9a5d2/mzaf_10308402743277801852.plus.aac.p.m4a"
+            src={profile.musicUrl}
             onError={() => {
               setMusicPlaying(false);
               setMusicError(true);

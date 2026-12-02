@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import Button from "@/components/Button";
+import { profile } from "@/data/profile";
 
-const HERO_INTRO =
-  "Hi 👋, I’m Yonas Kelem, a full-stack developer who designs and builds reliable, scalable web applications. I work with Python, FastAPI, React, TypeScript and PostgreSQL, with a focus on clean REST APIs, well‑structured databases and intuitive user interfaces.";
+const HERO_INTRO = profile.heroIntro;
 const HERO_INTRO_CHARACTERS = Array.from(HERO_INTRO);
 
 /**
@@ -11,13 +11,12 @@ const HERO_INTRO_CHARACTERS = Array.from(HERO_INTRO);
  * and portrait card with the image from `public/my_image.png`.
  */
 const Hero: React.FC = () => {
-  const [visibleIntro, setVisibleIntro] = useState("");
+  const [visibleIntro, setVisibleIntro] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? HERO_INTRO : "",
+  );
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisibleIntro(HERO_INTRO);
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let position = 0;
     const timer = window.setInterval(() => {
@@ -50,8 +49,8 @@ const Hero: React.FC = () => {
       <div className="portrait">
         {/* Image is duplicated in `public/my_image.png` */}
         <img
-          alt="Portrait of Yonas Kelem"
-          src="/my_image.png"
+          alt={`Portrait of ${profile.name}`}
+          src={profile.portrait}
         />
       </div>
     </section>

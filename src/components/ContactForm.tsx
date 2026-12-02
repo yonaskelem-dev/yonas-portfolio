@@ -1,5 +1,7 @@
 import React, { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import Button from "@/components/Button";
+import { profile } from "@/data/profile";
 
 type StatusKind = "idle" | "error" | "sending" | "success";
 
@@ -15,7 +17,7 @@ const ContactForm: React.FC = () => {
 
   const emailPattern = /^\S+@\S+\.\S+$/;
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const trimmedName = name.trim();
@@ -31,12 +33,50 @@ const ContactForm: React.FC = () => {
       return;
     }
 
+    setStatus("Sending message...");
+    setStatusKind("sending");
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("Email sending is not configured. Please email me directly.");
+      setStatusKind("error");
+      return;
+    }
+
     const subject = `Portfolio enquiry from ${trimmedName}`;
     const body = `Hello Yonas,\n\n${trimmedMessage}\n\nKind regards,\n${trimmedName}\n${trimmedEmail}`;
-    window.location.href =
-      `mailto:yonaskelem789@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("Thank you for your message. Your email app should now open with it ready to send.");
-    setStatusKind("success");
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          to_email: profile.email,
+          from_name: trimmedName,
+          from_email: trimmedEmail,
+          user_email: trimmedEmail,
+          reply_to: trimmedEmail,
+          name: trimmedName,
+          email: trimmedEmail,
+          subject,
+          message: trimmedMessage,
+          body,
+        },
+        { publicKey },
+      );
+      setName("");
+      setEmail("");
+      setMessage("");
+      setStatus("Message sent successfully. Thank you — I’ll get back to you soon.");
+      setStatusKind("success");
+    } catch (error: unknown) {
+      console.error("EmailJS send failed:", error);
+      setStatus(`Sorry, your message couldn't be sent. Please try again or email ${profile.email} directly.`);
+      setStatusKind("error");
+    }
   };
 
   return (
@@ -74,7 +114,7 @@ const ContactForm: React.FC = () => {
           rows={5}
         />
       </label>
-      <Button type="submit">
+      <Button type="submit" disabled={statusKind === "sending"}>
         Send message
       </Button>
       <p className={`status ${statusKind}`} role="status" aria-live="polite">
