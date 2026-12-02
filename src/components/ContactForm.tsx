@@ -70,11 +70,15 @@ const ContactForm: React.FC = () => {
       setName("");
       setEmail("");
       setMessage("");
-      setStatus("Message sent successfully. Thank you — I’ll get back to you soon.");
+      setStatus(
+        "Message sent successfully. Thank you — I’ll get back to you soon.",
+      );
       setStatusKind("success");
     } catch (error: unknown) {
       console.error("EmailJS send failed:", error);
-      setStatus(`Sorry, your message couldn't be sent. Please try again or email ${profile.email} directly.`);
+      setStatus(
+        `Sorry, your message couldn't be sent. Please try again or email ${profile.email} directly.`,
+      );
       setStatusKind("error");
     }
   };

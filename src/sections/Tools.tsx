@@ -18,11 +18,17 @@ const Tools: React.FC = () => {
   const cards = useRef<Array<HTMLDivElement | null>>([]);
   const getTarget = useCallback(() => {
     const vh = window.innerHeight;
-    return clamp((vh * 0.5 - scene.current!.getBoundingClientRect().top) / (vh * 0.9));
+    return clamp(
+      (vh * 0.5 - scene.current!.getBoundingClientRect().top) / (vh * 0.9),
+    );
   }, []);
   const apply = useCallback((sp: number) => {
     cards.current.forEach((el, i) => {
-      if (el) el.style.setProperty("--k", (1 - smoothstep(clamp(sp * 1.4 - i * 0.05))).toFixed(4));
+      if (el)
+        el.style.setProperty(
+          "--k",
+          (1 - smoothstep(clamp(sp * 1.4 - i * 0.05))).toFixed(4),
+        );
     });
   }, []);
   useScrollLinked(getTarget, apply, 0.09);
@@ -31,18 +37,63 @@ const Tools: React.FC = () => {
     <section className="tools" id="tools">
       <div className="stage" ref={scene}>
         <div className="tools-grid-wrap" aria-hidden="true">
-          <svg className="tools-grid"><defs><pattern id="g" width="136" height="130" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="130" height="124" rx="30" fill="none" stroke="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+          <svg className="tools-grid">
+            <defs>
+              <pattern
+                id="g"
+                width="136"
+                height="130"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect
+                  x="3"
+                  y="3"
+                  width="130"
+                  height="124"
+                  rx="30"
+                  fill="none"
+                  stroke="currentColor"
+                />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#g)" />
+          </svg>
         </div>
-        <h2 className="tt"><span className="c1">Languages,</span>{" "}<span className="c2">Frameworks</span><br/><span className="c3">&amp; other</span>{" "}<span className="c4">Tools</span></h2>
+        <h2 className="tt">
+          <span className="c1">Languages,</span>{" "}
+          <span className="c2">Frameworks</span>
+          <br />
+          <span className="c3">&amp; other</span>{" "}
+          <span className="c4">Tools</span>
+        </h2>
         <div className="center">
           <p>I’m passionate about programming,</p>
           <p>I enjoy solving complex problems,</p>
           <p>Let’s work together.</p>
-          <a className="dots" href="#projects" aria-label="See my projects"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></a>
+          <a className="dots" href="#projects" aria-label="See my projects">
+            <svg viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="1.8" />
+              <circle cx="12" cy="6" r="1.8" />
+              <circle cx="18" cy="6" r="1.8" />
+              <circle cx="6" cy="12" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="18" cy="12" r="1.8" />
+              <circle cx="6" cy="18" r="1.8" />
+              <circle cx="12" cy="18" r="1.8" />
+              <circle cx="18" cy="18" r="1.8" />
+            </svg>
+          </a>
         </div>
         <div className="tools-card-clip" aria-hidden="true">
           {tools.map((tool, idx) => (
-            <ToolCard key={tool.name} tool={tool} index={idx} cardRef={(el) => { cards.current[idx] = el; }} />
+            <ToolCard
+              key={tool.name}
+              tool={tool}
+              index={idx}
+              cardRef={(el) => {
+                cards.current[idx] = el;
+              }}
+            />
           ))}
         </div>
       </div>

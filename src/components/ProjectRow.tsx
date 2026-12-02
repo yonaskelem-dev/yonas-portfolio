@@ -9,7 +9,10 @@ import { clamp, smoothstep, useScrollLinked } from "@/hooks/useScrollLinked";
  * Alternates project text and imagery so the project cards have a balanced,
  * editorial layout on wide screens.
  */
-const ProjectRow: React.FC<{ project: Project; reverse?: boolean }> = ({ project, reverse = false }) => {
+const ProjectRow: React.FC<{ project: Project; reverse?: boolean }> = ({
+  project,
+  reverse = false,
+}) => {
   const row = useRef<HTMLElement>(null);
   const getTarget = useCallback(() => {
     const vh = window.innerHeight;
@@ -26,20 +29,35 @@ const ProjectRow: React.FC<{ project: Project; reverse?: boolean }> = ({ project
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <div className="btns">
-          {project.liveUrl && <Button href={project.liveUrl} target="_blank" rel="noopener noreferrer">View Project</Button>}
-          {project.repoUrl && <Button href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</Button>}
+          {project.liveUrl && (
+            <Button
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Project
+            </Button>
+          )}
+          {project.repoUrl && (
+            <Button
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </Button>
+          )}
         </div>
       </div>
       <div className={`shot${project.image !== undefined ? " real-shot" : ""}`}>
-        {project.image !== undefined ? (
+        {project.image !== undefined ?
           <img src={project.image} alt={`${project.title} screenshot`} />
-        ) : (
-          <ProjectMockup
+        : <ProjectMockup
             title={project.title}
             heading={project.mockupHeading}
             menu={project.mockupMenu}
           />
-        )}
+        }
       </div>
     </article>
   );

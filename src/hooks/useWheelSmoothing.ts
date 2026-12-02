@@ -10,10 +10,20 @@ export default function useWheelSmoothing() {
 
     const wheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.deltaMode !== 0) return;
-      if (event.target instanceof HTMLElement && event.target.closest("textarea")) return;
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest("textarea")
+      )
+        return;
       event.preventDefault();
       target += event.deltaY;
-      target = Math.max(0, Math.min(target, document.documentElement.scrollHeight - window.innerHeight));
+      target = Math.max(
+        0,
+        Math.min(
+          target,
+          document.documentElement.scrollHeight - window.innerHeight,
+        ),
+      );
       if (!raf) raf = requestAnimationFrame(frame);
     };
 

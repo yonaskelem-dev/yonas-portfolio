@@ -3,7 +3,9 @@ import { useTheme } from "@/hooks/useTheme";
 import { navLinks } from "@/data/navLinks";
 import { profile } from "@/data/profile";
 
-const Navbar: React.FC<{ projectsOnly?: boolean }> = ({ projectsOnly = false }) => {
+const Navbar: React.FC<{ projectsOnly?: boolean }> = ({
+  projectsOnly = false,
+}) => {
   const { theme, toggleTheme } = useTheme();
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicError, setMusicError] = useState(false);
@@ -50,8 +52,18 @@ const Navbar: React.FC<{ projectsOnly?: boolean }> = ({ projectsOnly = false }) 
             className="icon"
             id="music-toggle"
             type="button"
-            aria-label={musicError ? "Music could not be played" : musicPlaying ? "Pause music" : "Play music"}
-            title={musicError ? "Music could not be played. Try again." : musicPlaying ? "Pause Montana" : "Play Montana"}
+            aria-label={
+              musicError ? "Music could not be played"
+              : musicPlaying ?
+                "Pause music"
+              : "Play music"
+            }
+            title={
+              musicError ? "Music could not be played. Try again."
+              : musicPlaying ?
+                "Pause Montana"
+              : "Play Montana"
+            }
             aria-pressed={musicPlaying}
             onClick={toggleMusic}
           >
@@ -77,19 +89,22 @@ const Navbar: React.FC<{ projectsOnly?: boolean }> = ({ projectsOnly = false }) 
             className="icon"
             id="thm"
             type="button"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            aria-label={
+              theme === "dark" ?
+                "Switch to light theme"
+              : "Switch to dark theme"
+            }
             onClick={toggleTheme}
           >
-            {theme === "dark" ? (
+            {theme === "dark" ?
               <svg viewBox="0 0 24 24" id="thmi">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
               </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" id="thmi">
+            : <svg viewBox="0 0 24 24" id="thmi">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M19.07 4.93l-1.42 1.42M6.35 17.65l-1.42 1.42" />
               </svg>
-            )}
+            }
           </button>
         </div>
       </div>

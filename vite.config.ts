@@ -6,10 +6,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@": decodeURIComponent(new URL("./src", import.meta.url).pathname).replace(
-        /^\/([A-Za-z]:)/,
-        "$1",
-      ),
+      "@": decodeURIComponent(
+        new URL("./src", import.meta.url).pathname,
+      ).replace(/^\/([A-Za-z]:)/, "$1"),
     },
   },
 });

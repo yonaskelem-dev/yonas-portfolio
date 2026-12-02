@@ -16,19 +16,39 @@ type ButtonProps = {
  * from the reference HTML. If `href` is provided the button renders as an
  * anchor; otherwise it renders a `<button>` element.
  */
-const Button: React.FC<ButtonProps> = ({ children, href, onClick, className = "", type = "button", target, rel, disabled }) => {
+const Button: React.FC<ButtonProps> = ({
+  children,
+  href,
+  onClick,
+  className = "",
+  type = "button",
+  target,
+  rel,
+  disabled,
+}) => {
   const base = "btn"; // base class from reference
   const classes = `${base} ${className}`.trim();
 
   if (href) {
     return (
-      <a className={classes} href={href} onClick={onClick} target={target} rel={rel}>
+      <a
+        className={classes}
+        href={href}
+        onClick={onClick}
+        target={target}
+        rel={rel}
+      >
         {children}
       </a>
     );
   }
   return (
-    <button className={classes} type={type} onClick={onClick} disabled={disabled}>
+    <button
+      className={classes}
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {children}
     </button>
   );

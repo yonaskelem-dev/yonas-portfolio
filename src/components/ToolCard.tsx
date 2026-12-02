@@ -9,13 +9,61 @@ import type { Tool } from "@/types/tool";
  */
 const positions = [
   // name order matches `tools.ts`
-  { x: "-38vw", y: "-4vh", r: "-7deg", s: "360", sg: "-1", d: "-600px", z: "0px" }, // TypeScript
+  {
+    x: "-38vw",
+    y: "-4vh",
+    r: "-7deg",
+    s: "360",
+    sg: "-1",
+    d: "-600px",
+    z: "0px",
+  }, // TypeScript
   { x: "38vw", y: "2vh", r: "7deg", s: "360", sg: "1", d: "-520px", z: "0px" }, // JavaScript
-  { x: "-31vw", y: "-24vh", r: "8deg", s: "300", sg: "-1", d: "-700px", z: "-40px" }, // Python
-  { x: "25vw", y: "33vh", r: "-8deg", s: "320", sg: "1", d: "-440px", z: "20px" }, // FastAPI
-  { x: "-25vw", y: "36vh", r: "-12deg", s: "300", sg: "-1", d: "-380px", z: "30px" }, // Node.js
-  { x: "33vw", y: "-24vh", r: "9deg", s: "300", sg: "1", d: "-760px", z: "-40px" }, // PostgreSQL
-  { x: "-46vw", y: "30vh", r: "-4deg", s: "220", sg: "-1", d: "-650px", z: "-150px" }, // React
+  {
+    x: "-31vw",
+    y: "-24vh",
+    r: "8deg",
+    s: "300",
+    sg: "-1",
+    d: "-700px",
+    z: "-40px",
+  }, // Python
+  {
+    x: "25vw",
+    y: "33vh",
+    r: "-8deg",
+    s: "320",
+    sg: "1",
+    d: "-440px",
+    z: "20px",
+  }, // FastAPI
+  {
+    x: "-25vw",
+    y: "36vh",
+    r: "-12deg",
+    s: "300",
+    sg: "-1",
+    d: "-380px",
+    z: "30px",
+  }, // Node.js
+  {
+    x: "33vw",
+    y: "-24vh",
+    r: "9deg",
+    s: "300",
+    sg: "1",
+    d: "-760px",
+    z: "-40px",
+  }, // PostgreSQL
+  {
+    x: "-46vw",
+    y: "30vh",
+    r: "-4deg",
+    s: "220",
+    sg: "-1",
+    d: "-650px",
+    z: "-150px",
+  }, // React
 ];
 
 interface ToolCardProps {

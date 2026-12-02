@@ -9,7 +9,8 @@ import useWheelSmoothing from "@/hooks/useWheelSmoothing";
 
 const App: React.FC = () => {
   useWheelSmoothing();
-  const projectsOnly = new URLSearchParams(window.location.search).get("view") === "projects";
+  const projectsOnly =
+    new URLSearchParams(window.location.search).get("view") === "projects";
 
   return (
     <>

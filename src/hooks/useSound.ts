@@ -11,8 +11,7 @@ export const useSound = () => {
   const getContext = useCallback(() => {
     if (!audioCtxRef.current) {
       const AudioContextConstructor =
-        window.AudioContext ||
-        (window as AudioWindow).webkitAudioContext;
+        window.AudioContext || (window as AudioWindow).webkitAudioContext;
       if (AudioContextConstructor) {
         audioCtxRef.current = new AudioContextConstructor();
       }

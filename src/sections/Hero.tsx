@@ -12,7 +12,9 @@ const HERO_INTRO_CHARACTERS = Array.from(HERO_INTRO);
  */
 const Hero: React.FC = () => {
   const [visibleIntro, setVisibleIntro] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? HERO_INTRO : "",
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ?
+      HERO_INTRO
+    : "",
   );
 
   useEffect(() => {
@@ -39,8 +41,12 @@ const Hero: React.FC = () => {
           </span>
         </h1>
         <p className="hero-intro" aria-label={HERO_INTRO}>
-          <span className="hero-intro-reserve" aria-hidden="true">{HERO_INTRO}</span>
-          <span className="hero-intro-live" aria-hidden="true">{visibleIntro}</span>
+          <span className="hero-intro-reserve" aria-hidden="true">
+            {HERO_INTRO}
+          </span>
+          <span className="hero-intro-live" aria-hidden="true">
+            {visibleIntro}
+          </span>
         </p>
         <Button className="glow" href="#contact">
           Let’s talk
@@ -48,10 +54,7 @@ const Hero: React.FC = () => {
       </div>
       <div className="portrait">
         {/* Image is duplicated in `public/my_image.png` */}
-        <img
-          alt={`Portrait of ${profile.name}`}
-          src={profile.portrait}
-        />
+        <img alt={`Portrait of ${profile.name}`} src={profile.portrait} />
       </div>
     </section>
   );

@@ -6,7 +6,8 @@ export const useTheme = () => {
   );
 
   useEffect(() => {
-    const initial = document.documentElement.classList.contains("dark") ? "dark" : "light";
+    const initial =
+      document.documentElement.classList.contains("dark") ? "dark" : "light";
     document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);
 

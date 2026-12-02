@@ -14,13 +14,17 @@ const Projects: React.FC = () => {
     <section className="projects wrap" id="projects">
       <div className="workhead">
         <div>
-          <div className="wrow"><h2 className="wt"><WorkDoneTitle /></h2><Gem /></div>
-          <p className="wsub">A selection of projects I’ve designed and built.</p>
+          <div className="wrow">
+            <h2 className="wt">
+              <WorkDoneTitle />
+            </h2>
+            <Gem />
+          </div>
+          <p className="wsub">
+            A selection of projects I’ve designed and built.
+          </p>
         </div>
-        <a
-          className="explore btn glow"
-          href="?view=projects#projects"
-        >
+        <a className="explore btn glow" href="?view=projects#projects">
           Explore All
         </a>
       </div>

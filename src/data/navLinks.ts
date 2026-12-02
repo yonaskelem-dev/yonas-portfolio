@@ -3,6 +3,4 @@ export type NavLink = {
   href: string;
 };
 
-export const navLinks: NavLink[] = [
-  { label: "Projects", href: "#projects" },
-];
+export const navLinks: NavLink[] = [{ label: "Projects", href: "#projects" }];
