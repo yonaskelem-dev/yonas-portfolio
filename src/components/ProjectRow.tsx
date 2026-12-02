@@ -6,11 +6,10 @@ import type { Project } from "@/types/project";
 import { clamp, smoothstep, useScrollLinked } from "@/hooks/useScrollLinked";
 
 /**
- * Layout for a single project row – matches the reference design.
- * On wide screens the text is left‑aligned and the mockup is on the right.
- * On narrow screens the columns stack, with the mockup below the text.
+ * Alternates project text and imagery so the project cards have a balanced,
+ * editorial layout on wide screens.
  */
-const ProjectRow: React.FC<{ project: Project }> = ({ project }) => {
+const ProjectRow: React.FC<{ project: Project; reverse?: boolean }> = ({ project, reverse = false }) => {
   const row = useRef<HTMLElement>(null);
   const getTarget = useCallback(() => {
     const vh = window.innerHeight;
@@ -22,7 +21,7 @@ const ProjectRow: React.FC<{ project: Project }> = ({ project }) => {
   useScrollLinked(getTarget, apply, 0.1);
 
   return (
-    <article className="row" ref={row}>
+    <article className={`row${reverse ? " row-reverse" : ""}`} ref={row}>
       <div className="text">
         <h3>{project.title}</h3>
         <p>{project.description}</p>

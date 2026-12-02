@@ -25,8 +25,8 @@ const Projects: React.FC = () => {
         </a>
       </div>
       {/* Project rows */}
-      {projects.map((proj) => (
-        <ProjectRow key={proj.title} project={proj} />
+      {projects.map((proj, index) => (
+        <ProjectRow key={proj.title} project={proj} reverse={index % 2 === 1} />
       ))}
     </section>
   );
