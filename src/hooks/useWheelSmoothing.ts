@@ -6,6 +6,7 @@ export default function useWheelSmoothing() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let target = window.scrollY;
     let cur = target;
+    let ease = 0.1;
     let raf = 0;
 
     const wheel = (event: WheelEvent) => {
@@ -16,6 +17,11 @@ export default function useWheelSmoothing() {
       )
         return;
       event.preventDefault();
+      ease =
+        event.target instanceof HTMLElement &&
+        event.target.closest(".projects") ?
+          0.075
+        : 0.1;
       target += event.deltaY;
       target = Math.max(
         0,
@@ -28,7 +34,7 @@ export default function useWheelSmoothing() {
     };
 
     const frame = () => {
-      cur += (target - cur) * 0.1;
+      cur += (target - cur) * ease;
       window.scrollTo({ top: cur, behavior: "instant" });
       if (Math.abs(target - cur) > 0.5) raf = requestAnimationFrame(frame);
       else raf = 0;

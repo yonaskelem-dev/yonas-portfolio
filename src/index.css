@@ -44,7 +44,8 @@
 /* 3. The real values: light mode */
 :root {
   color-scheme: light;
-  --page: #fafafa;
+  --page: #f4f7fc;
+  --surface: #fff;
   --ink: #0a0a0a;
   --muted: #444;
   --line: #ddd;
@@ -56,6 +57,7 @@
 .dark {
   color-scheme: dark;
   --page: #000;
+  --surface: #0a0a0a;
   --ink: #fff;
   --muted: #d0d0d0;
   --line: #222;
@@ -243,8 +245,8 @@ nav .wrap {
 /* hero */
 .hero {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  column-gap: 32px;
+  grid-template-columns: 6.2fr 5.8fr;
+  column-gap: 0;
   row-gap: 56px;
   align-items: center;
   min-height: calc(100svh - 72px);
@@ -302,33 +304,39 @@ nav .wrap {
   inset: 0;
 }
 .portrait {
-  --portrait-glow-cool: rgba(108, 200, 255, 0.3);
-  --portrait-glow-warm: rgba(255, 170, 110, 0.24);
+  --portrait-glow-mint: rgba(125, 231, 215, 0.42);
+  --portrait-glow-turquoise: rgba(163, 223, 222, 0.42);
+  --portrait-glow-blue: rgba(179, 201, 212, 0.32);
   position: relative;
   isolation: isolate;
   justify-self: end;
   width: 100%;
-  max-width: 400px;
+  max-width: 440px;
   aspect-ratio: 1;
 }
 .portrait::before {
   content: "";
   position: absolute;
   z-index: 0;
-  inset: 12% 8% 7%;
+  inset: 3% -3% 3%;
   border-radius: 50%;
   background:
     radial-gradient(
-      ellipse at 38% 38%,
-      var(--portrait-glow-cool),
+      ellipse at 54% 60%,
+      var(--portrait-glow-mint),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse at 72% 33%,
+      var(--portrait-glow-turquoise),
       transparent 62%
     ),
     radial-gradient(
-      ellipse at 66% 64%,
-      var(--portrait-glow-warm),
+      ellipse at 26% 48%,
+      var(--portrait-glow-blue),
       transparent 68%
     );
-  filter: blur(38px);
+  filter: blur(24px);
   pointer-events: none;
 }
 .portrait img {
@@ -338,10 +346,26 @@ nav .wrap {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(1);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.55) 74%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.55) 74%,
+    transparent 100%
+  );
 }
-:root:not(.dark) .portrait {
-  --portrait-glow-cool: rgba(10, 122, 200, 0.2);
-  --portrait-glow-warm: rgba(201, 105, 66, 0.17);
+.dark .portrait {
+  --portrait-glow-mint: rgba(125, 231, 215, 0.2);
+  --portrait-glow-turquoise: rgba(163, 223, 222, 0.2);
+  --portrait-glow-blue: rgba(179, 201, 212, 0.16);
 }
 /* tools */
 .tools {
@@ -497,7 +521,7 @@ nav .wrap {
   grid-template-areas: "text shot";
   align-items: center;
   column-gap: 40px;
-  padding: 120px 0;
+  padding: 90px 0;
 }
 .row-reverse {
   grid-template-columns: 7fr 5fr;
@@ -606,7 +630,7 @@ form {
   padding: clamp(20px, 4vw, 32px);
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: color-mix(in srgb, var(--ink) 3%, var(--page));
+  background: var(--surface);
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.12);
 }
 label {
@@ -624,7 +648,7 @@ textarea {
   font-size: 16px;
   font-weight: 400;
   color: var(--ink);
-  background: var(--page);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 14px 16px;
@@ -715,6 +739,9 @@ footer {
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+:root:not(.dark) footer {
+  border-top-color: #171717;
+}
 .foot {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -795,10 +822,36 @@ footer {
   overflow: visible;
 }
 .gem {
+  --gem-outline: #171717;
+  --gem-spark: #a64b37;
+  --gem-grid-bg: var(--surface);
+  --gem-grid-line: #171717;
   width: 38px;
   flex: none;
   animation: bob 4.5s ease-in-out infinite;
   filter: drop-shadow(0 10px 20px rgba(255, 160, 90, 0.3));
+}
+.dark .gem {
+  --gem-outline: rgba(255, 239, 223, 0.9);
+  --gem-spark: #fff;
+  --gem-grid-bg: #111;
+  --gem-grid-line: rgba(255, 239, 223, 0.4);
+}
+.gem-backdrop {
+  fill: var(--gem-grid-bg);
+  stroke: var(--gem-grid-line);
+  stroke-width: 2px;
+}
+.gem-grid {
+  fill: url("#gem-tile-grid");
+}
+.gem polygon {
+  stroke: var(--gem-outline);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.gem .spark {
+  fill: var(--gem-spark);
 }
 .spark {
   transform-box: fill-box;
@@ -867,7 +920,7 @@ footer {
       "text"
       "shot";
     row-gap: 36px;
-    padding: 72px 0;
+    padding: 64px 0;
   }
   .row-reverse {
     grid-template-areas:
@@ -896,14 +949,23 @@ footer {
 }
 @media (max-width: 420px) {
   .logo {
-    font-size: 18px;
+    font-size: clamp(16px, 4.5vw, 18px);
+    gap: 4px;
   }
-  .nav-contact {
-    padding: 10px 16px;
-    font-size: 14px;
+  .right {
+    gap: clamp(4px, 1.5vw, 6px);
   }
   .plink {
-    display: none;
+    font-size: clamp(9px, 2.5vw, 10px);
+    letter-spacing: 0.04em;
+  }
+  .nav-contact {
+    padding: 8px clamp(8px, 2.5vw, 10px);
+    font-size: clamp(11px, 3vw, 12px);
+  }
+  .icon {
+    width: clamp(30px, 8vw, 32px);
+    height: clamp(30px, 8vw, 32px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
