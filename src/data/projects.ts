@@ -12,11 +12,10 @@ export const projects: Project[] = [
   {
     title: "Electronic health record system",
     description:
-      "A secure electronic health record system for managing patient visits, diagnoses and prescriptions, with role-based access for clinical staff. Built with Python, FastAPI, React, TypeScript and PostgreSQL.",
+      "A web-based EHR for managing patient records, doctor care-team assignments, doctor availability, and clinic visits through a Waiting → With Doctor → Completed queue. Includes admin login and a dashboard for tracking patients, doctors, and visits. Built with Python, FastAPI, React, TypeScript, and PostgreSQL.",
     repoUrl: "https://github.com/yonaskelem-dev",
     liveUrl: "#",
-    mockupHeading: "Patient records",
-    mockupMenu: ["Visits", "Diagnoses", "Prescriptions"],
+    image: "/projects/electronic-health-record.png",
   },
   {
     title: "Smart Expense Tracker",
